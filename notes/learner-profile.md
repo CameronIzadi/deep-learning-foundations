@@ -1,0 +1,68 @@
+# Learner profile
+
+Updated by Claude at the end of each teaching day. Consulted at the start of each
+session before planning the day's teaching. Three sections per day: struggled,
+clarified, solid. Plus a running Python fluency tracker and a carry-forward list.
+
+## Python fluency tracker
+
+Status as of day 1 (2026-08-27):
+
+- Can now do (learned today, verify retention tomorrow): for-loops over a tuple
+  with `reversed`, accumulator pattern (record-then-update), `append`, `return`,
+  expressions vs statements, tuple vs list literals, `prod`, `if`/`not`/`raise`,
+  creating instances, calling methods, passing `self.attr` and function calls as
+  arguments, `()` call vs `[]` lookup vs literals, script runs top to bottom.
+- Not yet seen: dicts, string methods, slicing syntax (`[a:b]`) in Python itself,
+  comprehensions, `len` in anger, defining functions from scratch unprompted.
+- Pattern: concepts land fast, syntax is the bottleneck. Fill-in-the-blank
+  templates and neutral mini-examples (Dog/Box style) unblock him quickly.
+  Expect LeetCode block to build fluency; watch whether scaffolding can shrink.
+
+## Day 1 (2026-08-27) — tensors: memory layout, strides, view, broadcasting
+
+Struggled (needed multiple rounds):
+- Nearly every stall was Python mechanics, not concepts. Specific stalls: loop
+  variable is a value not an index; growing a list; computed-but-discarded
+  expressions; missing `return`; empty `T()` constructor call; asking a tuple
+  `is_contiguous` instead of `self`.
+- `storage_offset` took three passes (why 4, why it carries through view). What
+  finally landed: side-by-side window diagrams on the buffer + "offset = slot of
+  element (0,0)".
+- Conflated data with layout once (thought writing 99 into storage changes
+  contiguity). Root cause: `list(range(12))` made slot numbers equal values.
+  Consider non-identity buffer values in future examples.
+
+Clarified (one round):
+- Why strides come from new_shape not self.shape in view.
+- `()` vs `[]` (resolved with the four-jobs table).
+- Broadcasting rank vs size confusion ("can't mix 2D with 3D") — fixed by one
+  padded example.
+
+Solid (got it fast, predicted correctly):
+- Stride price-list model; predicted contig strides (12,4,1) unprompted.
+- Transpose-copy stride (3,1) vs view (1,4) distinction; connected them himself.
+- Broadcasting rules: 5/5 on drills including the double-stretch case; restated
+  the rules accurately on first try.
+- Stride-0 broadcast exercise: built it with his own T class, correct outputs.
+
+What worked (keep doing): walk-the-buffer derivations with slot numbers under
+labels; his own code as evidence ("is_contiguous never reads storage"); fill-in
+blanks for syntax-blocked moments; prediction-before-running catching the
+contig_strides(self.shape) bug.
+
+Quiz: 4.5/5. Missed the manual reading-order walk (charged row price for a
+column move, ignored offset for element (0,0)); rule-based contiguity test,
+view/reshape mechanism, broadcasting (incl. double stretch), and stride-0
+shared-slot reasoning all solid. Re-check the walk within a day or two and on
+rebuild day 5.
+
+## Carry-forward (not yet taught/done)
+
+- einsum basics — deferred from day 1; must land before week 3 attention.
+  ~30-45 min once shapes/broadcasting are automatic.
+- The 20 tensor exercises from day 1 (shape manipulation, broadcasting puzzles,
+  batched matmul) — only partially replaced by inline drills.
+- Day 1 quiz (Block B) pending as of this writing.
+- Real PyTorch syntax barely touched today (everything was the toy T class):
+  needs a bridge to actual torch tensors early on day 2.
