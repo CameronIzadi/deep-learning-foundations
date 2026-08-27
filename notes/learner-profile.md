@@ -13,8 +13,23 @@ Status as of day 1 (2026-08-27):
   expressions vs statements, tuple vs list literals, `prod`, `if`/`not`/`raise`,
   creating instances, calling methods, passing `self.attr` and function calls as
   arguments, `()` call vs `[]` lookup vs literals, script runs top to bottom.
-- Not yet seen: dicts, string methods, slicing syntax (`[a:b]`) in Python itself,
-  comprehensions, `len` in anger, defining functions from scratch unprompted.
+- Learned during LeetCode block: `range(n)` and `range(start, stop)` (three
+  rounds — first looped over a bare int, then used one-arg form for a start,
+  then wrote range(i+1, i+1) empty range; the slots-have-meanings framing
+  fixed it), nested loops, early return from inside a loop, `len`. Solved Two
+  Sum brute-force with a real debug cycle off the judge's "null" output.
+- Also learned (Contains Duplicate): `set()`, `.add`, `in`/`not in` as
+  expressions, `True`/`False` capitalization, the seen-set pattern, and why
+  hash lookup beats scanning (landed via the stride-formula analogy). One
+  mirror-image bug: in a value-loop he indexed with the value (`nums[i]` with
+  i holding a value) — positions-vs-values needs one more day of reps. Naming
+  loop variables for their contents (x not i) fixed the reflex.
+- Not yet seen: dicts, string methods, slicing syntax (`[a:b]`) in Python
+  itself, comprehensions, defining functions from scratch unprompted.
+- Both day 1 LeetCode problems accepted (Two Sum brute force, Contains
+  Duplicate with set). TLE on Two Sum's pair-approach for Contains Duplicate
+  was shown live, which motivated sets well — keep "hit the wall, then hand
+  the tool" ordering for new data structures.
 - Pattern: concepts land fast, syntax is the bottleneck. Fill-in-the-blank
   templates and neutral mini-examples (Dog/Box style) unblock him quickly.
   Expect LeetCode block to build fluency; watch whether scaffolding can shrink.
