@@ -32,7 +32,7 @@ class Value:
         out =  Value(self.data * other.data, (self, other), '*')
         def _backward():
             self.grad += other.data * out.grad # If not += and instead = You get Karpathy bug micrograd
-            other.grad += self.data * out.grad # ^ This is for unique case where self and other are same values
+            other.grad += self.data * out.grad # ^ This is for unique case where same object is pushed
         out._backward = _backward 
         return out
 

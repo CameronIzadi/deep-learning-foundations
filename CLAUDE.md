@@ -37,6 +37,21 @@ Consolidated from day 1-2 feedback. These override default explanation style.
 - Never tease. No "key insight", no "you'll see why later". If it is worth
   mentioning, explain it now or leave it out until its turn. Land every hook
   you set.
+- (day 2) Before any hand-derivation over a compound expression, explicitly
+  teach the split-into-primitive-nodes move with a worked two-node example.
+  "pred = w2*h + b2" reads as one opaque step until shown as mul-then-add;
+  once shown, he generalized it himself and called it the day's big insight.
+- (day 2) When a construct's behavior depends on execution order (closures,
+  recursion, stored-then-called functions), give the numbered pause/resume
+  trace of a concrete run IMMEDIATELY, not just a storing example. Expect and
+  pre-empt the two standard wrong models: "return cancels the pending
+  callers" and "calling the stored function re-runs its factory". His own
+  anchor once it landed: recursion is the call stack doing LIFO — reuse it.
+- (day 2) When a rule is stated in math words and must become code, give a
+  word→identifier mapping table (x → self.data, n → other). He can hold the
+  rule and the syntax separately but freezes on the translation step.
+- (day 2) Schedule heavy new-construct teaching early in the session;
+  fatigue in the last hour turns one-round clarifications into flat stalls.
 
 ## Vocabulary and notation
 - Define every term and notation in ONE sentence BEFORE first use. Assume
@@ -65,6 +80,11 @@ Consolidated from day 1-2 feedback. These override default explanation style.
   leave it out.
 - Make notation visually unmistakable. Labels like "00" read as zero; use
   r0c0 style instead.
+- (day 2) Metaphor-named quantities (seed, note, baton) get a literal
+  definition with a value at first use ("the seed is the 1.0 planted at the
+  top: the slope of out w.r.t. itself"). A metaphor alone reads as a term he
+  was supposed to already know ("I know it's the seed but what does seed
+  mean").
 
 ## Tone
 - Plain sentences. No em-dash punchlines, no bold-for-drama, no rhetorical
