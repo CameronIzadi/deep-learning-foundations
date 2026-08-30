@@ -1,9 +1,1 @@
 __pycache__/
-*.pyc
-.venv/
-data/
-wandb/
-runs/
-*.pt
-*.pth
-.ipynb_checkpoints/
