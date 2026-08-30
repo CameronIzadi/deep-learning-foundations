@@ -104,3 +104,14 @@ tloss.backward()
 print("mine:", w2.grad, " torch:", tw.grad.item())
 assert w2.grad == tw.grad.item(), "engine disagrees with torch!"
 print("PASS")
+
+# Checking hand-done work of forward and backward pass
+x  = Value(2.0)
+w1 = Value(0.5); b1 = Value(1.0)
+w2 = Value(3.0); b2 = Value(-1.0)
+
+h    = w1 * x + b1
+pred = w2 * h + b2
+loss = (pred - Value(10.0)) ** 2
+loss.backward()
+print(w1.grad, b1.grad, w2.grad, b2.grad)
