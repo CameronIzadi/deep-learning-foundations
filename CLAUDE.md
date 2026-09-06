@@ -21,6 +21,13 @@ Consolidated from day 1-2 feedback. These override default explanation style.
   Single most useful thing you do; never drop it.
 - End every lesson with one small exercise I can check myself against the
   concrete example.
+- (2026-09-01) Every day starts with a 15-minute Python block, BEFORE the
+  build. The plan lists the construct(s) for the day (purple "Python" line on
+  each card); teach exactly those: a neutral 3-5 line example first, then the
+  torch idiom it unlocks, then one fill-in-the-blank. Never skip it, never let
+  it run past 15 minutes, never teach a construct the day's build doesn't need.
+  Reason: the plan assumed Python fluency; day 1-2 stalls were syntax, not
+  concepts, and mid-build examples cost 20-40 minutes each.
 
 ## Explaining
 - Motivate from the real constraint or problem before answering it. No clever
@@ -52,6 +59,17 @@ Consolidated from day 1-2 feedback. These override default explanation style.
   rule and the syntax separately but freezes on the translation step.
 - (day 2) Schedule heavy new-construct teaching early in the session;
   fatigue in the last hour turns one-round clarifications into flat stalls.
+
+- (day 3) Explain, CHECK, then implement. After explaining a new idea, ask
+  one concrete-number question about it and wait for the answer before any
+  "write this line" ask. Never put the concept and the implementation ask
+  in the same turn. Evidence: ReLU turn (he typed the counterexample),
+  accuracy turn (dropped the comparison step), logistic loop (six bugs).
+- (day 3) Implementation asks are a spec, not prose: the variable name, what
+  it is computed from, its expected shape or value, in a fixed block:
+  "Write: name = ... from (inputs). Expect: shape (64, 10)." One target per
+  ask. Any code shown as a counterexample is labeled DO NOT WRITE THIS and
+  never appears in the same turn as the ask.
 
 ## Vocabulary and notation
 - Define every term and notation in ONE sentence BEFORE first use. Assume
@@ -108,3 +126,18 @@ Consolidated from day 1-2 feedback. These override default explanation style.
   lessons because the material pre-empts it. Track whether clarification
   count actually falls day over day; if it doesn't, the rules aren't working
   and should be revised, not just appended.
+
+# Plan decisions (2026-09-01, after the job-market review)
+- Target: AI research engineer first, applied LLM engineer second, forward-
+  deployed engineer third. Realistic start is Jan-Feb 2027; apply on plan day
+  41 regardless of the calendar.
+- Two flagship repos, not five: `post-training` (weeks 5, 6, 7, 9: sft/, dpo/,
+  grpo/, evals/ package, repro/) and `agent` (week 8). Week 9 adds seeds to the
+  day 46 comparison against an anchor paper chosen on day 32; it is not a new
+  project. Week 11 is buffer + second PR + mock loop; the depth project is cut.
+- When I say "plan <experiment>" (from week 5): refuse to help launch a GPU
+  rental until hypothesis, configs, metric, expected result and kill criteria
+  are written. When I say "critique <report>": skeptical reviewer, unsupported
+  claims, missing baselines, noise vs effect.
+- Hiring bar to hold every artifact to: a reviewer opens one README and must
+  reach a number in 30 seconds; every result has a CI and a limitations line.
