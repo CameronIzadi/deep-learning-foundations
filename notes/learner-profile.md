@@ -6,6 +6,27 @@ clarified, solid. Plus a running Python fluency tracker and a carry-forward list
 
 ## Python fluency tracker
 
+Status as of day 3 (2026-09-04):
+
+- New this day (verify retention): dicts (`{}`, `d[k] = v`, `.get(k, 0)`,
+  `.items()`, `==` between dicts) — wrote the counting idiom solo in Valid
+  Anagram after one fill-in; slicing `[start:stop:step]` incl. defaults and
+  the batch expression `X[k*B:(k+1)*B]` (derived it himself, then wrote
+  `k::64` and `k*2` variants under load — the FORM is not yet automatic);
+  `%` for "every N steps"; `//`; `.item()`; `.mean()`/`.sum()`; `@`;
+  `.argmax(dim=1)`; `.requires_grad_()`; `torch.zeros(n)` vs
+  `torch.tensor(v)`; `from typing import List` + `Solution().method()` for
+  local testing; relative paths resolve from the terminal's cwd, not the
+  script's folder.
+- Reused well: `with torch.no_grad()`, `+=`/`-=` in-place, accumulator list
+  for the loss curve, seen-set `in` for dict keys, comma-makes-a-pair for
+  `.items()` loop vars.
+- Recurring stall, 4 times today: computed-but-discarded results
+  (`X.reshape(...)`, `torch.relu(h)`, `loss_i.mean()`, day 1 too). Rule now:
+  a method that returns a new tensor does nothing without `=`. Check day 4.
+- Still not seen: comprehensions, enumerate/zip (day 5), string methods,
+  `**kwargs` (day 4). Day 2's "closures still shaky" untested today.
+
 Status as of day 2 (2026-08-30):
 
 - New this day (verify retention): defined a function from scratch UNPROMPTED
@@ -138,20 +159,83 @@ teaching (closures, recursion) should land earlier in the day.
 Clarification-count trend: roughly flat vs day 1 (~8-9), dominated by two
 constructs (closures, node-splitting) — rules added for both; watch day 3.
 
+## Day 3 (2026-09-04) — manual training loop: linear, logistic, MNIST MLP
+
+Struggled (needed multiple rounds):
+- Translating an explanation into the implementation ask. Three turns went
+  bad the same way: idea explained + "write it" in one turn → code that
+  copied the counterexample (ReLU regrouping formula), skipped a step
+  (accuracy without the `==`), or scrambled the loop order (logistic loop,
+  six bugs). HE named the pattern himself: "you introduce topics and then
+  immediately go to implementing rather than checking first". Two rules
+  added to CLAUDE.md (explain→CHECK→implement; spec-block asks). After the
+  rules: softmax/cross-entropy went concept → 3 number checks → one clean
+  `F.cross_entropy` line, and the argmax/accuracy block went in one round.
+- Update rule as if-branches (`if w.grad < 0: w += lr`). Sign-descent
+  intuition; fixed by showing `w -= lr * w.grad` does sign AND scale.
+- Slice form under load: `k::64`, then `k*2` both sides, then `2` vs `64`.
+  Each fix was one round, but three rounds total. The batch-size-2 example
+  from the Python block leaked into the size-64 loop verbatim.
+- Cross-entropy "why -log and not 1-p": derived in the morning, quiz answer
+  was "so it's positive". RE-CHECK DAY 4 with the 0.99-vs-4.6 table.
+- Shape table under quiz pressure: bias as (64,) not (128,), relu output as
+  (64,). Right-alignment of broadcasting is not automatic yet. RE-CHECK DAY 4.
+
+Clarified (one round):
+- "batch number" (undefined term → defined with the 3-chunk table).
+- X[2:4] giving 500 not 300 (flat-buffer vs row intuition; right for the
+  1D object again — that framing keeps working).
+- Comma vs colon inside brackets (`X[k*2,(1+k)*2]`).
+- "how do I print every 20 steps, slice the loss?" → `%`.
+- `loss.grad.zero_()` → grads live on knobs (his own Q2 answer fixed it).
+- "confidently wrong" undefined in quiz Q2; "clarify Q3" (three-part quiz
+  question was too compound — split it).
+- `.get` used on `torch.tensor(128)` vs `torch.zeros(128)` (value vs shape).
+- Local run of a LeetCode class (`List` import, instantiate-then-call).
+- How `F.cross_entropy` uses the labels (walked a 2×3 table; four questions
+  in one message, all answered by the same walk — he said "I understand it a
+  lot better now").
+
+Solid (got it fast, predicted correctly):
+- Day 2 re-checks: topo-order rationale (landed), same-object-twice bug
+  mechanism (`=` vs `+=`, verified 6 and 2 in his engine). requires_grad
+  opt-in MISSED again ("can't tell from the two variables") → fixed by
+  printing w.grad/x.grad; third rep needed.
+- Python block: dict fill-in first try, `{'b':1,'a':3,'n':2}` predicted;
+  all four slicing predictions right.
+- Noise-floor reasoning, sign of w2 once shown how to predict, loss-too-good
+  diagnostic (0.02 on the same 64 images) once pointed at.
+- Softmax by hand: 1.43 / 2.30, then the shift check [0,0,-10] → [.5,.5,0]
+  fully solo, then the cross_entropy 2×3 check 0.42/2.66/1.54 solo.
+- LR quiz question: full marks, including which failure is recoverable.
+- Valid Anagram: plan stated correctly before code; three mechanical fixes
+  (== vs in, elif, append vs d[k]=), then two logic fixes (t unused, return
+  inside loop), then accepted.
+
+Method notes: 97.1% MNIST test acc with raw tensors, loss curve saved,
+committed d84f5f8. Quiz ~3/5. Block A ran ~1h over; Block C cut to one
+problem. Clarification count ~9-10, flat vs days 1-2 for the third day, but
+the mix shifted: Python-block constructs caused ~2, while "instruction
+unclear / concept not checked" caused ~5. The two new rules target that
+category directly; day 4 is the test of whether they cut the count.
+Fatigue again visible after ~2.5h (four bugs in six lines at the MNIST
+forward pass); a 5-min break was prescribed at that point.
+
 ## Carry-forward (not yet taught/done)
 
-- tanh and exp ops for the Value engine — deferred from day 2 to day 3
-  morning (~10 min each, pattern is set; needed for the neuron).
-- Day 2 LeetCode moved whole to day 3: Valid Anagram (introduces dicts),
-  Best Time to Buy/Sell Stock.
-- Slicing `[a:b]` was promised "properly in the LeetCode block" during the
-  a[1] vs a[1:2] discussion — deliver it, don't leave the hook unlanded.
-- Day 3 re-checks from quiz: topo-order rationale (Q4 zero), requires_grad
-  opt-in / data-vs-knob (Q1), Karpathy-bug precise statement (same OBJECT
-  twice, any op, 6-vs-3 numbers).
+- Day 4 morning re-checks (5 min, verbal): why -log p and not 1-p (numbers
+  0.99 vs 4.6, and the flat-sigmoid/steep-log cancellation); the MNIST shape
+  table incl. bias (128,) right-aligned; requires_grad opt-in (third rep);
+  `X[k*B:(k+1)*B]` written cold.
+- Two-line experiment for day 4: remove the relu, confirm ~92% (regrouping
+  argument, quiz Q5 miss).
+- LeetCode moved to day 4: Group Anagrams (medium, needs dict-of-lists, and
+  `sorted(s)` as a key), Best Time to Buy/Sell Stock (easy). Plus day 4's own
+  Top K Frequent / Product of Array Except Self — that is four; cap at 45 min,
+  do Group Anagrams + Best Time first.
+- tanh and exp ops for the Value engine: parked to day 7 review (not needed
+  by days 3-6).
 - einsum basics — deferred from day 1; must land before week 3 attention.
-  ~30-45 min once shapes/broadcasting are automatic.
-- The 20 tensor exercises from day 1 (shape manipulation, broadcasting puzzles,
-  batched matmul) — only partially replaced by inline drills.
-- Day-1 reading-order-walk miss: re-checked day 2 warm-up, passed cleanly.
-  CLOSED. Bridge to real torch tensors: done day 2 morning. CLOSED.
+- The 20 tensor exercises from day 1 — only partially replaced by drills.
+- CLAUDE.md / .claude are meant to be untracked from GitHub (asked day 3);
+  confirm `git rm --cached` was done and the .gitignore lines exist.
