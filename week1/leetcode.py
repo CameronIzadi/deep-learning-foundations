@@ -7,7 +7,6 @@ class Solution:
                 if (target - nums[i] - nums[j]) == 0:
                     return [i,j]
 
-
 #Contains-Duplicates
 class Solution:
     def containsDuplicate(self, nums: List[int]) -> bool:
@@ -19,6 +18,7 @@ class Solution:
                 s.add(x)
         return False
 
+#Valid Anagram
 class Solution:
     def isAnagram(self, s: str, t: str) -> bool:
         w1 = {}
