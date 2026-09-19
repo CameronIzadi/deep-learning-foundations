@@ -28,4 +28,10 @@ def get_loaders(batch_size):
     val_ds = MNISTDataset(X_val, y_val)
     train_loader = DataLoader(train_ds, batch_size=batch_size, shuffle=True)
     val_loader = DataLoader(val_ds, batch_size=batch_size, shuffle=False)
-    return train_loader, val_loader
+    test = datasets.MNIST(root='data', train=False, download=True)
+    X_test = test.data.float() / 255
+    X_test = X_test.reshape(10000, 784)
+    y_test = test.targets
+    test_ds = MNISTDataset(X_test, y_test)
+    test_loader = DataLoader(test_ds, batch_size=batch_size, shuffle=False)
+    return train_loader, val_loader, test_loader

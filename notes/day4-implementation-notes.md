@@ -108,3 +108,56 @@ Newest entries at the bottom of each section.
   as "y sliced with the SAME brackets as X_val". Used as a diagnosis rep:
   gave him the symptom (val labels 5,0,4,1 = first train labels), he found
   the line. Verified by comparing all 5000 val labels to y[55000:].
+- evaluate(): my 3-part concept check got a flat "Not sure" (compound
+  question, ~2.5h in; profile already warned about both). Split to one
+  counter question, answered at once. Function then written with 3 bugs:
+  name typo `evalute`, `correct, total = 0` (unpack of a single int), and
+  `logits = xb` (model never called, silent, would report ~0%). Second time
+  today the "call the model" step was the dropped one -> carry to day 5.
+  After fixes, tested by Claude on an untrained model: val acc 0.106, i.e.
+  chance, which is the sanity check that the function and labels are right.
+- Tradeoff: he left `return` inside the `with` block (after the for). It is
+  correct, so I did not ask him to move it.
+- Epoch-loop wiring (model.train(), val_acc = evaluate(...), print) correct
+  first try; he doubted line 39. Clarification: method vs plain function
+  (obj.f() vs f(obj)) and when a call needs `var =`. Gap: I had used both
+  forms all day without ever laying them side by side. Table fixed it.
+- Results, 3 epochs, batch 64, single run each, no seed set:
+    SGD  lr=0.1    val acc 0.9378 / 0.9574 / 0.9650
+    Adam lr=0.001  val acc 0.9576 / 0.9702 / 0.9708
+  Limitation: one run per optimizer with different random inits, so the
+  0.6-point gap at epoch 2 is suggestive, not established. Adam's clear
+  advantage is speed: its epoch-0 score equals SGD's epoch-1 score.
+- Decision: Adam lr=0.001 (the library default), not tuned. My stated
+  expectation (0.96-0.975) was an estimate, not measured beforehand.
+- Test loader: 5 of 6 new lines right; missing X_test reshape surfaced as a
+  mat1/mat2 error only after 3 epochs (late-failing code). Taught how to
+  read the 1792x28 message; he added the reshape himself.
+- Final build numbers (Adam lr=0.001, 3 epochs, batch 64, one run, no seed):
+  val 0.9592 / 0.9690 / 0.9688, TEST 0.9654. Day 3 raw-tensor SGD was 0.971
+  on test; the gap is within run-to-run noise for unseeded single runs and
+  the two runs differ in train-set size (55k vs 60k), init, lr, and optimizer.
+  Not a regression, not evidence either way.
+- Decision: no torch.manual_seed in the day 4 script. It was not in the spec
+  and seeding is a day 5/6 topic (reproducibility); flagged so the numbers
+  above are read as single samples.
+- nn.Sequential and state_dict are on the plan card but were NOT in your
+  session prompt and were not taught. Carry-forward to day 5/6 (state_dict
+  is needed for day 6 checkpointing).
+- Adam theory: first moment + bias correction (1.9, 1.9/0.19 correct), second
+  moment (corner-pixel knob: all five values correct), then a flat "not sure"
+  on the contradictory-knob check because I asked two things at once AGAIN
+  (third compound-question stall today). Split -> answered instantly. His
+  own-words summary: "one moment smooths the direction, the other scales
+  each knob". Hole-poke (drop m, use g/sqrt(v)): he got "+lr then -lr, back
+  and forth". Decision: taught the ratio as "agreement between recent
+  gradients" with a 3-knob table rather than the usual signal-to-noise
+  phrasing. Not covered: epsilon's role beyond div-by-zero, AdamW/weight
+  decay (day 6), beta values as tunables.
+- He asked mid-session to add notes/ to .gitignore; done (one line appended).
+  Found he had already committed mid-session (7a8f71d "phase 1 day 4"), which
+  tracked this notes file and solve-log.md. .gitignore does not untrack
+  already-tracked files; untracking needs `git rm --cached`, NOT done, left
+  for his decision. Side effect to know: the plan commits notes/debug-patterns.md
+  (day 5), notes/regularization.md (day 6) and notes/gaps.md (day 7); with
+  notes/ ignored those will silently not be committed.
