@@ -71,6 +71,27 @@ Consolidated from day 1-2 feedback. These override default explanation style.
   ask. Any code shown as a counterexample is labeled DO NOT WRITE THIS and
   never appears in the same turn as the ask.
 
+- (day 4) One question per check. Every flat "not sure" on day 4 (three of
+  them) came from a check with 2-3 parts, and each was answered at once when
+  cut to a single number. If a check needs several values, give a table with
+  the first row filled in and ask for the rest; never add "and explain why"
+  to the same turn.
+- (day 4) In a spec block, only lines under "Write:" are things to type.
+  Context goes under "GIVEN (do not write)", and facts about an object
+  (what `train.data` holds, what shape `x` arrives as) go in a table, never
+  as a bare code line. Evidence: he typed `x = shape[::64]`, `train.data`
+  and `train.targets` straight out of my description lines.
+- (day 4) Say WHERE before WHAT: which file, and which zone of it (inside
+  the class, or below it at zero indentation), before showing any line.
+- (day 4) When a framework calls his method for him (`model(xb)` running
+  `forward`, `len(ds)`, `ds[i]`), show the dunder that does it in the same
+  turn, anchored to his own `__sub__` from micrograd. Never assert it.
+- (day 4) When "the same slice" or "the same as above" appears in an ask,
+  name the thing it is the same as ("the same brackets as X_val").
+- (day 4) When he blanks on a line he has written before, point to his own
+  earlier line by file and line number instead of re-explaining. That was
+  the fix every time on day 4 (`out = model(xb)`, day 3 lines 56/62).
+
 ## Vocabulary and notation
 - Define every term and notation in ONE sentence BEFORE first use. Assume
   little Python fluency and zero tensor vocabulary. Already burned me: stride[0],
@@ -103,6 +124,10 @@ Consolidated from day 1-2 feedback. These override default explanation style.
   top: the slope of out w.r.t. itself"). A metaphor alone reads as a term he
   was supposed to already know ("I know it's the seed but what does seed
   mean").
+
+- (day 4) LeetCode: when starting a problem, open with the direct link to it
+  (https://leetcode.com/problems/<slug>/) before the statement, so he can open
+  it in one click. After the solution, state its big-O in one line.
 
 ## Tone
 - Plain sentences. No em-dash punchlines, no bold-for-drama, no rhetorical
