@@ -151,6 +151,12 @@ Consolidated from day 1-2 feedback. These override default explanation style.
   lessons because the material pre-empts it. Track whether clarification
   count actually falls day over day; if it doesn't, the rules aren't working
   and should be revised, not just appended.
+- (2026-09-22) Nightly recall: days whose material is tested cold later have
+  a dashed "Recall" task on the plan card (days 5, 6, 8, 9, 10, 13, 15, 16,
+  17). On those days, before we stop, name the file and the parts to recall
+  tonight, and put the day's misses at the top of `notes/recall.md`. Do NOT
+  run an in-session cold sketch of the recall; I declined that. The recall
+  is mine to do at night.
 
 # Plan decisions (2026-09-01, after the job-market review)
 - Target: AI research engineer first, applied LLM engineer second, forward-

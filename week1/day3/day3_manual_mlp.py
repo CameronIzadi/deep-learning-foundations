@@ -112,5 +112,5 @@ import matplotlib.pyplot as plt
 plt.plot(losses)
 plt.xlabel('batch')
 plt.ylabel('train loss')
-plt.savefig('week1/day3_loss.png')
+plt.savefig('week1/day3/day3_loss.png')
 plt.show()
