@@ -71,3 +71,48 @@ class Solution:
 # p is the price itself not the position. lowest is the cheapest price seen so
 # far, best is the biggest profit so far. each day: update lowest, then check
 # p - lowest as if we sold today. min and max return a value so they need =.
+
+#Top K Frequent
+class Solution:
+    def topKFrequent(self, nums: list[int], k: int) -> list[int]:
+        count = {}
+        for val in nums:
+            count[val] = count.get(val, 0) + 1
+        ranked = sorted(count, key=count.get, reverse=True)
+        return ranked[:k]
+#print(Solution().topKFrequent([5,5,5,5,6,6,6,7,7,8], 2))
+
+# k is how many values to return, not "everything but the least". count is
+# value -> how many times it shows up, same .get(val, 0) + 1 line as Valid
+# Anagram. sorted(count) goes over the keys, key=count.get makes it rank each
+# key by its count instead of by the key itself. count.get has no () because
+# sorted calls it for us on every key (count.get(5) -> 4). reverse=True puts
+# the biggest count first, then [:k] keeps the top k.
+# cost: counting is one pass O(n), sorting the m distinct values is
+# O(m log m), so O(n log n) worst case. O(n) space for the dict.
+
+#Longest Consecutive Sequence
+class Solution:
+    def longestConsecutive(self, nums: list[int]) -> int:
+        s = set(nums)
+        best = 0
+        for x in s:
+            if (x - 1) not in s:
+                cur = x
+                length = 1
+                while cur + 1 in s:
+                    length += 1
+                    cur += 1
+                best = max(best, length)
+        return best
+#print(Solution().longestConsecutive([100, 4, 200, 1, 3, 2]))
+
+# consecutive means the values go up by 1 (1,2,3,4), positions dont matter.
+# x in a list scans the whole list (n checks), so put nums in a set first:
+# x in s is about 1 step. set(nums) also drops repeats like the two 0s.
+# only start counting at the bottom of a run: if x - 1 is in s, x is in the
+# middle of a run that starts lower, so skip it. otherwise walk up with
+# while cur + 1 in s. the while checks before the body, so cur stops on the
+# last number that IS in s (7,8,9 -> cur ends at 9, not 10).
+# cost: each number gets one x - 1 check and is walked once inside its run,
+# about 2n steps, so O(n) time. O(n) space for the set.
