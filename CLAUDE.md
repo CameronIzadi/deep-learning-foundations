@@ -122,6 +122,16 @@ Consolidated from day 1-2 feedback. These override default explanation style.
   load it or pass it to model?".
 - (day 6) Reading assignments list subsections as read / skip / skim-for-
   the-plot. Evidence: "did you want me to read everything in 3.6?".
+- (day 6) LeetCode is problem-solving practice, not a lesson. The explain ->
+  check -> implement rules do NOT apply to it. Give the link, statement and
+  examples (plus a reading-separating example), then he plans first, in
+  words, with a big-O. If stuck: ask what he tried, then hint ladder one
+  rung per turn (a question at the bottleneck; a tiny example to do by hand;
+  the technique's name; only then the idea). He codes from his own plan and
+  I review after. Spec tables only for unseen Python syntax, never for the
+  algorithm. Evidence: day 6 Container and 3Sum, where I handed over the
+  two-pointer idea and duplicate rules before he tried ("it felt like I was
+  listening and typing like a student").
 - (day 6) Claims about what labs do NOW (schedules, optimizers, tools) come
   from a current primary source checked in-session, not memory. He reads
   and pushes back. Evidence: "Llama 3 is old", the warmup claim; Kimi K3
