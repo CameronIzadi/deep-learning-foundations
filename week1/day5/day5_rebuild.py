@@ -45,14 +45,17 @@ train = datasets.MNIST(root='data', train=True, download=True)
 X = train.data.float() / 255
 X = X.reshape(-1, 784)  # Can use -1 instead. Means whatever makes the total right. 
 y = train.targets
+
 X_train = X[:55000] #End at row 55000
 y_train = y[:55000]
 X_val = X[55000:] # Start at 55000
 y_val = y[55000:]
+
 test = datasets.MNIST(root='data', train=False, download=True)
 X_test = test.data.float() / 255
 X_test = X_test.reshape(-1, 784)
 y_test = test.targets
+
 train_ds = MNISTDatasets(X_train, y_train)
 val_ds = MNISTDatasets(X_val, y_val)
 train_loader = DataLoader(train_ds, batch_size=64, shuffle=True)
