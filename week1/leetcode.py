@@ -116,3 +116,69 @@ class Solution:
 # last number that IS in s (7,8,9 -> cur ends at 9, not 10).
 # cost: each number gets one x - 1 check and is walked once inside its run,
 # about 2n steps, so O(n) time. O(n) space for the set.
+
+#Container With Most Water
+class Solution:
+    def maxArea(self, height: list[int]) -> int:
+        best = 0
+        L, R = 0, len(height) - 1
+        while L < R:
+            water = min(height[L], height[R]) * (R - L)
+            best = max(best, water)
+            if (height[L] < height[R]):
+                L += 1
+            else:
+                R -= 1
+        return best
+        # BRUTE FORCE BELOW
+        # for i in range(len(height)):
+        #     for j in range(i+1, len(height)):
+        #         water = min(height[i], height[j]) * (j-i)
+        #         best = max(best, water)
+        # return best
+#print(Solution().maxArea([5,1,1,1,1,9,9]))
+
+# water = min(height[L], height[R]) * (R - L): the shorter line sets the level.
+# brute force (commented above) checks every pair, n*(n-1)/2 of them, O(n^2):
+# TLE at n = 100,000 (5 billion pairs).
+# two pointers: start at the widest pair (0, n-1) and move the SHORTER line in.
+# safe because every skipped pair using the shorter line has a level no higher
+# than it and a smaller width, so none can beat the pair just measured.
+# L and R are positions (compare, move, width); height[L] and height[R] are the
+# heights (level, which is shorter). R starts at len(height) - 1, not -1.
+# cost: each step moves one pointer by 1, at most n-1 steps, O(n) time, O(1) space.
+
+# 3Sum
+class Solution:
+    def threeSum(self, nums: list[int]) -> list[list[int]]:
+        nums.sort()
+        res = []
+        for i in range(len(nums)):
+            if i > 0 and nums[i] == nums[i - 1]:
+                continue
+            L, R = i + 1, len(nums) - 1
+            while L < R:
+                total = nums[i] + nums[L] + nums[R]
+                if total < 0:
+                    L += 1
+                elif total > 0:
+                    R -= 1
+                else:
+                    res.append([nums[i], nums[L], nums[R]])
+                    L += 1
+                    R -= 1
+                    while L < R and nums[L] == nums[L - 1]:
+                        L += 1
+        return res
+print(Solution().threeSum([-1, 0, 1, 2, -1, -4]))
+
+# triplet = values from three different positions; the output can't repeat a
+# triplet, but one triplet can repeat a value ([-1, -1, 2] uses two -1s).
+# three loops is O(n^3), ~4.5 billion triples at n = 3000: too slow.
+# sort first, fix nums[i], two pointers on the rest: total < 0 -> L += 1,
+# total > 0 -> R -= 1, total == 0 -> record, move both. sorting is what makes
+# this safe: moving L right never lowers a value, moving R left never raises one.
+# duplicates: skip i when nums[i] == nums[i - 1] (i > 0 so i = 0 doesn't read
+# nums[-1]); after a find, slide L past values equal to the one just used.
+# continue skips to the next loop round; break leaves the loop.
+# cost: sort O(n log n), then n values of i times an O(n) sweep, O(n^2) time.

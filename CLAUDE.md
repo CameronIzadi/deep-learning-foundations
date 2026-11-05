@@ -107,6 +107,26 @@ Consolidated from day 1-2 feedback. These override default explanation style.
   for a plan. Evidence: Top K's [1,1,1,2,2,3], k=2 read as "all but the
   least frequent".
 
+- (day 6) When an ask needs a syntax SHAPE he hasn't written yet (if/elif
+  branches, a nested call, reading dict keys, a store_true flag), the spec
+  shows a skeleton with `____` blanks plus a neutral example, not a table
+  row describing it in prose. Evidence: "explain the if/else part better",
+  `torch.load(model.load_state_dict(), path)`, `ckpt.best_val`.
+- (day 6) When a second access syntax goes live in the same file
+  (`obj.attr` next to `d["key"]`, positions next to values), put the two
+  side by side in a table the first time the second appears. Evidence:
+  `ckpt.best_val` after a day of `cfg.lr`; `L, R = height[0], height[-1]`.
+- (day 6) Show how before saying that: never write "with one command" or
+  "load it back" without the command or the exact call pair in the same
+  turn. Evidence: "how do you launch 6 runs with one command?", "do I just
+  load it or pass it to model?".
+- (day 6) Reading assignments list subsections as read / skip / skim-for-
+  the-plot. Evidence: "did you want me to read everything in 3.6?".
+- (day 6) Claims about what labs do NOW (schedules, optimizers, tools) come
+  from a current primary source checked in-session, not memory. He reads
+  and pushes back. Evidence: "Llama 3 is old", the warmup claim; Kimi K3
+  and DeepSeek-V4.1 reports settled it.
+
 ## Vocabulary and notation
 - Define every term and notation in ONE sentence BEFORE first use. Assume
   little Python fluency and zero tensor vocabulary. Already burned me: stride[0],
