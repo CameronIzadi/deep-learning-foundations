@@ -137,6 +137,17 @@ Consolidated from day 1-2 feedback. These override default explanation style.
   and pushes back. Evidence: "Llama 3 is old", the warmup claim; Kimi K3
   and DeepSeek-V4.1 reports settled it.
 
+- (day 7) A cold or no-looking activity's opening line also says what is
+  provided and what is not (function header, imports, test line). Evidence:
+  "can I get the headers", "can I get the imports".
+- (day 7) When an operation takes several calls and the spec gives some of
+  them (torch.load given, load_state_dict asked), number the steps in a
+  table and mark which one is his. Evidence: "are you talking about loading
+  them back?".
+- (day 7) When a question renames a node or object that holds a role he
+  learned under another name (output `b` instead of `loss`), name the role
+  in the question. Evidence: "is b.grad initialized at 1 like loss?".
+
 ## Vocabulary and notation
 - Define every term and notation in ONE sentence BEFORE first use. Assume
   little Python fluency and zero tensor vocabulary. Already burned me: stride[0],

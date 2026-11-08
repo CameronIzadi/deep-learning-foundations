@@ -54,7 +54,7 @@ class Value:
                 topo.append(v)
         build_topo(self)
 
-        self.grad = 1.0
+        self.grad = 1.0 #Loss derivative with respect to itself
         for v in reversed(topo):
                 v._backward() # _backward means to push slope to parents
 
