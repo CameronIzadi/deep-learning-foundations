@@ -148,6 +148,32 @@ Consolidated from day 1-2 feedback. These override default explanation style.
   learned under another name (output `b` instead of `loss`), name the role
   in the question. Evidence: "is b.grad initialized at 1 like loss?".
 
+- (day 8) A rule for filling blanks states its real scope, never an absolute.
+  "Values that change per loop pass use names; fixed sizes stay numbers",
+  not "no numbers". Evidence: "can't use numbers so we can't use 1, 1?".
+- (day 8) Never point at "the bottom row" or "the table above" when that row
+  has more than one cell he could copy; name the cell or repeat the
+  expression. Evidence: `out[b, co] = (B, C_out, H_out, W_out) + bias`.
+- (day 8) A shape is several values. Ask a shape check as a per-position
+  table with the first row filled (day 4 rule, applied to shapes). Evidence:
+  unfold shape "not sure", answered at once from the table.
+- (day 8) Introduce a framework class before a check or quiz uses it, and
+  when its constructor arguments differ from the data's shape, show the
+  "settings you pass / weight it stores / data you call it on" table.
+  Evidence: "how is conv2d C_in, C_out if the format is B, C, H, W?".
+- (day 8) When a new dimension convention appears ((B, C, H, W)), map it onto
+  his existing 2D reading in the same turn (`x[0, 0]` is an H x W grid).
+  Evidence: "a (2,3) tensor is row, col, so is this (B, C, H, W)?".
+- (day 8) Quiz openers state the answer format (an expression is fine, a
+  calculator is fine). Evidence: "can I leave it uncalculated?".
+- (day 8) Give block time used/left (estimated from parts done) in each
+  build part header, since I can't see a clock. Evidence: "how much time is
+  left in the build portion".
+- (day 8) LeetCode code review: at most two issues per turn. When the plan
+  is right but the indices are wrong, give a by-hand trace table whose
+  columns are the code's quantities, first rows filled. Evidence: a 5-issue
+  table got "confused on 3 and 1 and 2"; the trace table landed.
+
 ## Vocabulary and notation
 - Define every term and notation in ONE sentence BEFORE first use. Assume
   little Python fluency and zero tensor vocabulary. Already burned me: stride[0],
@@ -219,7 +245,8 @@ Consolidated from day 1-2 feedback. These override default explanation style.
   and should be revised, not just appended.
 - (2026-09-22) Nightly recall: days whose material is tested cold later have
   a dashed "Recall" task on the plan card (days 5, 6, 8, 9, 10, 13, 15, 16,
-  17). On those days, before we stop, name the file and the parts to recall
+  17, and from 2026-11-09 also 20 and 22). On those days, before we stop,
+  name the file and the parts to recall
   tonight, and put the day's misses at the top of `notes/recall.md`. Do NOT
   run an in-session cold sketch of the recall; I declined that. The recall
   is mine to do at night.
@@ -229,7 +256,8 @@ Consolidated from day 1-2 feedback. These override default explanation style.
   deployed engineer third. Realistic start is Jan-Feb 2027; apply on plan day
   41 regardless of the calendar.
 - Two flagship repos, not five: `post-training` (weeks 5, 6, 7, 9: sft/, dpo/,
-  grpo/, evals/ package, repro/) and `agent` (week 8). Week 9 adds seeds to the
+  distill/ (added 2026-11-09), grpo/, evals/ package, repro/) and `agent`
+  (week 8). Week 9 adds seeds to the
   day 46 comparison against an anchor paper chosen on day 32; it is not a new
   project. Week 11 is buffer + second PR + mock loop; the depth project is cut.
 - When I say "plan <experiment>" (from week 5): refuse to help launch a GPU
@@ -238,3 +266,41 @@ Consolidated from day 1-2 feedback. These override default explanation style.
   claims, missing baselines, noise vs effect.
 - Hiring bar to hold every artifact to: a reviewer opens one README and must
   reach a number in 30 seconds; every result has a CI and a limitations line.
+
+# Plan content revision (2026-11-09, after a syllabus audit)
+Audited against Stanford CS336 (Spring 2026), ARENA, 123 live postings, current
+open-model configs and Reflection AI's Beam technical report. I approved the
+changes and both plan pages are updated; the cards are the source of truth.
+What the tutor needs to know before teaching a changed day:
+- Day 11 is a training-dynamics lab: a 10-layer MLP that fails from a bad
+  starting scale, per-layer output / gradient / weight statistics, then fan-in
+  initialization, normalization and skip connections. Transfer learning is
+  gone; freezing layers is taught on day 31 with LoRA.
+- Day 17: `generate` has top-p next to top-k.
+- Day 20: RMSNorm, rotary positions and a KV cache are all required (it was
+  "pick 2 of 4"). Cold rebuilds from day 26 on use these parts.
+- Day 22: a toy mixture-of-experts layer (4 experts, a router that keeps the
+  top 2, and the busiest expert's share over an even share as the health
+  number). It has its own Python block. The question bank moved to day 24; the
+  old bank II topics live in the day 47 and day 50 classical-ML slots.
+- Weeks 5 to 7 use Qwen3-0.6B and Qwen3-1.7B: text-only, with a <think>
+  reasoning block in the chat template. Not the Qwen3.5 small models, which
+  are image-and-text models. Re-check on day 29 for a newer small text-only
+  model before starting.
+- Day 30: 50 hand-written seeds plus a generated slice kept only if it passes
+  a check; the dataset card reports accept / repair / discard counts.
+- Day 34: a short DPO run plus distillation (teacher: fine-tuned 1.7B,
+  student: base 0.6B, hand-written KL loss). Every later "DPO loss from
+  memory" is now the distillation loss.
+- Week 7: no value-function build. Day 44 adds cheating-answer tests for the
+  verifier and a difficulty count (set aside questions where every sample
+  passes or every sample fails).
+- Week 8: the harness, a sandbox and context compaction. The eval set is built
+  as an RL environment: six parts per task, a hidden final test, and each task
+  validated both ways (fails untouched, passes with the reference solution).
+- Reference code to diff my own against: nanochat (`gpt.py` on day 21,
+  `chat_sft.py` on day 33, `chat_rl.py` on day 47) and nanowhale for the
+  mixture-of-experts layer (day 22).
+- The Beam report is `beam-model-tech-report.pdf` in my Downloads folder. Page
+  ranges are on the cards. Give read / skim / skip per section as usual, and
+  define its terms before I meet them.
