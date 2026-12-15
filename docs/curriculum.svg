@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1210" height="963" viewBox="0 0 1210 963" role="img" aria-labelledby="title description">
+<title id="title">Deep learning curriculum</title>
+<desc id="description">A learning path from PyTorch foundations through neural architectures, language model post-training, evaluation, agents, machine learning systems and research engineering.</desc>
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="Arial, Helvetica, Liberation Sans, sans-serif" fill="#192d40">
+<text x="26" y="29" font-size="16" fill="#526478" font-weight="bold" letter-spacing="2">LEARNING PATH</text>
+<text x="333" y="29" font-size="16" fill="#526478" font-weight="bold" letter-spacing="2">TOPIC</text>
+<text x="605" y="29" font-size="16" fill="#526478" font-weight="bold" letter-spacing="2">WHAT YOU LEARN TO DO</text>
+<path d="M26 44 H1184" stroke="#afbbc8" stroke-width="1.5" fill="none"/>
+<rect x="26" y="86.0" width="240" height="84" rx="7" fill="#eaf2fc" stroke="#24579a" stroke-width="1.7"/>
+<text x="146" y="122.0" font-size="23.5" fill="#24579a" text-anchor="middle" font-weight="bold" font-family="Georgia, Times New Roman, Liberation Serif, serif">PyTorch</text>
+<text x="146" y="150.0" font-size="23.5" fill="#24579a" text-anchor="middle" font-weight="bold" font-family="Georgia, Times New Roman, Liberation Serif, serif">foundations</text>
+<path d="M266 128.0 H292" stroke="#24579a" stroke-width="2" fill="none"/>
+<path d="M315 72.5 h-13 q-10 0 -10 10 V173.5 q0 10 10 10 h13" stroke="#24579a" stroke-width="2" fill="none"/>
+<circle cx="315" cy="72.5" r="4.2" fill="#24579a"/>
+<text x="333" y="79.0" font-size="20" font-weight="bold">Python and algorithms</text>
+<text x="605" y="79.0" font-size="20" fill="#2f4457">Solve problems with data structures and recursion.</text>
+<path d="M292 109.5 H315" stroke="#24579a" stroke-width="2" fill="none"/>
+<circle cx="315" cy="109.5" r="4.2" fill="#24579a"/>
+<text x="333" y="116.0" font-size="20" font-weight="bold">Tensors</text>
+<text x="605" y="116.0" font-size="20" fill="#2f4457">Index, reshape and broadcast multidimensional data.</text>
+<path d="M292 146.5 H315" stroke="#24579a" stroke-width="2" fill="none"/>
+<circle cx="315" cy="146.5" r="4.2" fill="#24579a"/>
+<text x="333" y="153.0" font-size="20" font-weight="bold">Autograd</text>
+<text x="605" y="153.0" font-size="20" fill="#2f4457">Compute gradients with backpropagation.</text>
+<circle cx="315" cy="183.5" r="4.2" fill="#24579a"/>
+<text x="333" y="190.0" font-size="20" font-weight="bold">Training loops</text>
+<text x="605" y="190.0" font-size="20" fill="#2f4457">Train a neural network and diagnose overfitting.</text>
+<path d="M146 170.0 V225.5" stroke="#8595a4" stroke-width="2" fill="none"/>
+<path d="M139 223.5 h14 l-7 10 Z" fill="#8595a4"/>
+<path d="M322 213.0 H1184" stroke="#d4dde4" stroke-width="1.2" fill="none"/>
+<rect x="26" y="237.5" width="240" height="84" rx="7" fill="#e6f5f8" stroke="#116c82" stroke-width="1.7"/>
+<text x="146" y="273.5" font-size="23.5" fill="#116c82" text-anchor="middle" font-weight="bold" font-family="Georgia, Times New Roman, Liberation Serif, serif">Neural network</text>
+<text x="146" y="301.5" font-size="23.5" fill="#116c82" text-anchor="middle" font-weight="bold" font-family="Georgia, Times New Roman, Liberation Serif, serif">architectures</text>
+<path d="M266 279.5 H292" stroke="#116c82" stroke-width="2" fill="none"/>
+<path d="M315 242.5 h-13 q-10 0 -10 10 V306.5 q0 10 10 10 h13" stroke="#116c82" stroke-width="2" fill="none"/>
+<circle cx="315" cy="242.5" r="4.2" fill="#116c82"/>
+<text x="333" y="249.0" font-size="20" font-weight="bold">Computer vision</text>
+<text x="605" y="249.0" font-size="20" fill="#2f4457">Build CNNs with convolutions and pooling.</text>
+<path d="M292 279.5 H315" stroke="#116c82" stroke-width="2" fill="none"/>
+<circle cx="315" cy="279.5" r="4.2" fill="#116c82"/>
+<text x="333" y="286.0" font-size="20" font-weight="bold">Transformers</text>
+<text x="605" y="286.0" font-size="20" fill="#2f4457">Implement self-attention and train a small GPT.</text>
+<circle cx="315" cy="316.5" r="4.2" fill="#116c82"/>
+<text x="333" y="323.0" font-size="20" font-weight="bold">Efficient architectures</text>
+<text x="605" y="323.0" font-size="20" fill="#2f4457">Use a KV cache and route tokens to expert layers.</text>
+<path d="M146 321.5 V377.0" stroke="#8595a4" stroke-width="2" fill="none"/>
+<path d="M139 375.0 h14 l-7 10 Z" fill="#8595a4"/>
+<path d="M322 346.0 H1184" stroke="#d4dde4" stroke-width="1.2" fill="none"/>
+<rect x="26" y="389.0" width="240" height="84" rx="7" fill="#e8f5ee" stroke="#226c55" stroke-width="1.7"/>
+<text x="146" y="425.0" font-size="23.5" fill="#226c55" text-anchor="middle" font-weight="bold" font-family="Georgia, Times New Roman, Liberation Serif, serif">Language model</text>
+<text x="146" y="453.0" font-size="23.5" fill="#226c55" text-anchor="middle" font-weight="bold" font-family="Georgia, Times New Roman, Liberation Serif, serif">post-training</text>
+<path d="M266 431.0 H292" stroke="#226c55" stroke-width="2" fill="none"/>
+<path d="M315 375.5 h-13 q-10 0 -10 10 V476.5 q0 10 10 10 h13" stroke="#226c55" stroke-width="2" fill="none"/>
+<circle cx="315" cy="375.5" r="4.2" fill="#226c55"/>
+<text x="333" y="382.0" font-size="20" font-weight="bold">Fine-tuning</text>
+<text x="605" y="382.0" font-size="20" fill="#2f4457">Adapt a pretrained model with SFT and LoRA.</text>
+<path d="M292 412.5 H315" stroke="#226c55" stroke-width="2" fill="none"/>
+<circle cx="315" cy="412.5" r="4.2" fill="#226c55"/>
+<text x="333" y="419.0" font-size="20" font-weight="bold">Preference learning</text>
+<text x="605" y="419.0" font-size="20" fill="#2f4457">Train on pairs of ranked responses with DPO.</text>
+<path d="M292 449.5 H315" stroke="#226c55" stroke-width="2" fill="none"/>
+<circle cx="315" cy="449.5" r="4.2" fill="#226c55"/>
+<text x="333" y="456.0" font-size="20" font-weight="bold">Distillation</text>
+<text x="605" y="456.0" font-size="20" fill="#2f4457">Teach a smaller model to imitate a larger one.</text>
+<circle cx="315" cy="486.5" r="4.2" fill="#226c55"/>
+<text x="333" y="493.0" font-size="20" font-weight="bold">Reinforcement learning</text>
+<text x="605" y="493.0" font-size="20" fill="#2f4457">Train with GRPO using verifiable rewards.</text>
+<path d="M146 473.0 V528.5" stroke="#8595a4" stroke-width="2" fill="none"/>
+<path d="M139 526.5 h14 l-7 10 Z" fill="#8595a4"/>
+<path d="M322 516.0 H1184" stroke="#d4dde4" stroke-width="1.2" fill="none"/>
+<rect x="26" y="540.5" width="240" height="84" rx="7" fill="#f1edfb" stroke="#604594" stroke-width="1.7"/>
+<text x="146" y="576.5" font-size="23.5" fill="#604594" text-anchor="middle" font-weight="bold" font-family="Georgia, Times New Roman, Liberation Serif, serif">Evaluation</text>
+<text x="146" y="604.5" font-size="23.5" fill="#604594" text-anchor="middle" font-weight="bold" font-family="Georgia, Times New Roman, Liberation Serif, serif">and agents</text>
+<path d="M266 582.5 H292" stroke="#604594" stroke-width="2" fill="none"/>
+<path d="M315 545.5 h-13 q-10 0 -10 10 V609.5 q0 10 10 10 h13" stroke="#604594" stroke-width="2" fill="none"/>
+<circle cx="315" cy="545.5" r="4.2" fill="#604594"/>
+<text x="333" y="552.0" font-size="20" font-weight="bold">Model evaluation</text>
+<text x="605" y="552.0" font-size="20" fill="#2f4457">Build benchmarks and calibrate automated judges.</text>
+<path d="M292 582.5 H315" stroke="#604594" stroke-width="2" fill="none"/>
+<circle cx="315" cy="582.5" r="4.2" fill="#604594"/>
+<text x="333" y="589.0" font-size="20" font-weight="bold">Tool use</text>
+<text x="605" y="589.0" font-size="20" fill="#2f4457">Build an agent that calls tools and checks results.</text>
+<circle cx="315" cy="619.5" r="4.2" fill="#604594"/>
+<text x="333" y="626.0" font-size="20" font-weight="bold">Retrieval and memory</text>
+<text x="605" y="626.0" font-size="20" fill="#2f4457">Select and retain context across a long task.</text>
+<path d="M146 624.5 V661.5" stroke="#8595a4" stroke-width="2" fill="none"/>
+<path d="M139 659.5 h14 l-7 10 Z" fill="#8595a4"/>
+<path d="M322 649.0 H1184" stroke="#d4dde4" stroke-width="1.2" fill="none"/>
+<rect x="26" y="673.5" width="240" height="84" rx="7" fill="#fbedf3" stroke="#93436a" stroke-width="1.7"/>
+<text x="146" y="709.5" font-size="23.5" fill="#93436a" text-anchor="middle" font-weight="bold" font-family="Georgia, Times New Roman, Liberation Serif, serif">Machine learning</text>
+<text x="146" y="737.5" font-size="23.5" fill="#93436a" text-anchor="middle" font-weight="bold" font-family="Georgia, Times New Roman, Liberation Serif, serif">systems</text>
+<path d="M266 715.5 H292" stroke="#93436a" stroke-width="2" fill="none"/>
+<path d="M315 678.5 h-13 q-10 0 -10 10 V742.5 q0 10 10 10 h13" stroke="#93436a" stroke-width="2" fill="none"/>
+<circle cx="315" cy="678.5" r="4.2" fill="#93436a"/>
+<text x="333" y="685.0" font-size="20" font-weight="bold">Profiling</text>
+<text x="605" y="685.0" font-size="20" fill="#2f4457">Find bottlenecks in GPU time and memory use.</text>
+<path d="M292 715.5 H315" stroke="#93436a" stroke-width="2" fill="none"/>
+<circle cx="315" cy="715.5" r="4.2" fill="#93436a"/>
+<text x="333" y="722.0" font-size="20" font-weight="bold">Inference</text>
+<text x="605" y="722.0" font-size="20" fill="#2f4457">Quantize weights and serve language models.</text>
+<circle cx="315" cy="752.5" r="4.2" fill="#93436a"/>
+<text x="333" y="759.0" font-size="20" font-weight="bold">Distributed training</text>
+<text x="605" y="759.0" font-size="20" fill="#2f4457">Compare DDP and FSDP across multiple GPUs.</text>
+<path d="M146 757.5 V813.0" stroke="#8595a4" stroke-width="2" fill="none"/>
+<path d="M139 811.0 h14 l-7 10 Z" fill="#8595a4"/>
+<path d="M322 782.0 H1184" stroke="#d4dde4" stroke-width="1.2" fill="none"/>
+<rect x="26" y="825.0" width="240" height="84" rx="7" fill="#fff1e4" stroke="#954716" stroke-width="1.7"/>
+<text x="146" y="861.0" font-size="23.5" fill="#954716" text-anchor="middle" font-weight="bold" font-family="Georgia, Times New Roman, Liberation Serif, serif">Research</text>
+<text x="146" y="889.0" font-size="23.5" fill="#954716" text-anchor="middle" font-weight="bold" font-family="Georgia, Times New Roman, Liberation Serif, serif">engineering</text>
+<path d="M266 867.0 H292" stroke="#954716" stroke-width="2" fill="none"/>
+<path d="M315 811.5 h-13 q-10 0 -10 10 V912.5 q0 10 10 10 h13" stroke="#954716" stroke-width="2" fill="none"/>
+<circle cx="315" cy="811.5" r="4.2" fill="#954716"/>
+<text x="333" y="818.0" font-size="20" font-weight="bold">Experiment design</text>
+<text x="605" y="818.0" font-size="20" fill="#2f4457">Run ablations and quantify uncertainty.</text>
+<path d="M292 848.5 H315" stroke="#954716" stroke-width="2" fill="none"/>
+<circle cx="315" cy="848.5" r="4.2" fill="#954716"/>
+<text x="333" y="855.0" font-size="20" font-weight="bold">Reproducibility</text>
+<text x="605" y="855.0" font-size="20" fill="#2f4457">Replicate a paper’s results across random seeds.</text>
+<path d="M292 885.5 H315" stroke="#954716" stroke-width="2" fill="none"/>
+<circle cx="315" cy="885.5" r="4.2" fill="#954716"/>
+<text x="333" y="892.0" font-size="20" font-weight="bold">Open source</text>
+<text x="605" y="892.0" font-size="20" fill="#2f4457">Write tests, review code and submit changes.</text>
+<circle cx="315" cy="922.5" r="4.2" fill="#954716"/>
+<text x="333" y="929.0" font-size="20" font-weight="bold">Communication</text>
+<text x="605" y="929.0" font-size="20" fill="#2f4457">Present results in a report and a technical interview.</text>
+</g>
+</svg>
