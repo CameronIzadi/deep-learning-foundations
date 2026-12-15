@@ -1,46 +1,38 @@
 # Deep Learning Foundations
 
-My study plan starts with how PyTorch stores a tensor and works up to training, evaluating, and serving language models. I build the core operations by hand, check them against PyTorch, and then use them in a model.
+A hands-on, 12-week curriculum for Python programmers who want to understand how neural networks learn. You start by tracing a gradient through a few lines of Python. By the end, you can fine-tune a language model, design tests for its answers, and measure whether a change made it better.
 
-The map shows the full curriculum. The code here currently covers tensors, automatic differentiation, neural network training, convolution, and pooling.
+## Start here
 
-[![Deep learning curriculum covering PyTorch foundations, neural network architectures, language model post-training, evaluation and agents, machine learning systems, and research engineering.](docs/curriculum.svg)](docs/curriculum.svg)
+| Study plan | What you'll build | Interactive version |
+| --- | --- | --- |
+| [**Weeks 1–4 · Deep learning foundations**](plans/4-week-dl-plan.md) | A small autograd engine, an image classifier, and a GPT-style transformer. Change one part of the model at a time to see what affects training. | [HTML checklist](plans/4-week-dl-plan.html) |
+| [**Weeks 5–12 · Post-training track**](plans/weeks-5-12-post-training-track.md) | An evaluation suite for comparing fine-tuning and reinforcement learning methods, plus an agent that uses tools. Reproduce a published result and report how much it varies across runs. | [HTML checklist](plans/weeks-5-12-post-training-track.html) |
 
-[Open the full-size map](docs/curriculum.svg) · [View the Python source](docs/curriculum.py)
+Most study days take four to five hours. If you can already implement self-attention and train a small transformer, you can start with the post-training track.
 
-## Explore the code
+Open either plan on GitHub and expand a day to see its exercises and time estimates. To check off tasks, download the corresponding HTML file and open it in your browser. Progress stays in that browser.
 
-| Question | Where to start |
-| --- | --- |
-| How can two tensors share the same memory but have different shapes? | [Tensor storage, strides, and views](week1/day1/day1_tensors.py) |
-| How does a loss turn into a gradient? | [A scalar autograd engine](week1/day2/micrograd.py) with a check against PyTorch |
-| What does PyTorch handle for you during training? | Compare the [manual training loop](week1/day3/day3_manual_mlp.py) with the [`nn.Module` version](week1/day4/day4_module_mlp.py). |
-| How do you pick a learning rate and spot overfitting? | [Training script](week1/day6/train.py) and [experiment notes](week1/README.md) |
-| How does a convolution slide over an image? | [Nested loops and `unfold`](week2/day8/conv_from_scratch.py), checked against [PyTorch's built-in operations](week2/day8/test_conv.py) |
+[![Curriculum map with 21 learning objectives across PyTorch, neural network architectures, post-training, evaluation and agents, ML systems, and research engineering.](docs/curriculum.svg)](docs/curriculum.svg)
 
-## Run two quick checks
+## Try a lesson
 
-Run these commands from the repository root in a fresh Python environment.
+**How does a model know which way to change a weight?** In the [autograd exercise](week1/day2/micrograd.py), a tiny model multiplies an input of 2 by a weight of 3. Its prediction is 6 and its target is 10. Before running the script, predict whether increasing the weight will raise or lower the squared error.
+
+Run these commands from the repository root in a Python 3.11 environment.
 
 ```bash
 python -m pip install torch pytest
 python week1/day2/micrograd.py
-python -m pytest -q week2/day8/test_conv.py
 ```
 
-The first script computes the same derivative two ways and prints `PASS` when they agree. The second runs eight tests covering convolution and pooling, including a small edge detector you can check by hand. Neither command downloads a dataset.
+Both implementations should give a gradient of `-16.0`. The negative sign tells you that increasing the weight slightly will reduce the error. The script prints `PASS` when its result matches PyTorch.
 
-## Train the digit classifier
+## Explore the code
 
-I trained a network with one hidden layer on MNIST and compared seven combinations of learning rate and dropout. The best validation run used a learning rate of 0.003, 20% dropout, and a cosine schedule. It scored **98.20% on 10,000 test images**. Each configuration used one seed, so the small gaps between the top runs are worth treating cautiously.
+The plans cover the full curriculum. The runnable examples here currently extend through the first convolution and pooling exercises.
 
-[Read the results and limitations](week1/README.md) or run the selected configuration locally.
-
-```bash
-python -m pip install torch torchvision wandb
-python week1/day6/train.py --lr 0.003 --dropout 0.2 --epochs 15 --sched cos
-```
-
-The script downloads MNIST on the first run and writes checkpoints under `week1/day6/`. Set `WANDB_MODE=disabled` in your shell to run without sending metrics to Weights & Biases.
-
-To update the roadmap, edit the topic list in [`docs/curriculum.py`](docs/curriculum.py) and run `python docs/curriculum.py`. The diagram generator uses only the Python standard library.
+- **Tensor storage.** [Follow an index into memory](week1/day1/day1_tensors.py) to see how shape and stride let two views share the same data.
+- **Training loops.** Compare the [manual weight updates](week1/day3/day3_manual_mlp.py) with the [`nn.Module` implementation](week1/day4/day4_module_mlp.py) to see what PyTorch handles for you.
+- **Model selection.** Use the [MNIST experiment guide](week1/README.md) to explore learning rates, dropout, overfitting, and checkpoint recovery.
+- **Computer vision.** Compare [sliding windows and `unfold`](week2/day8/conv_from_scratch.py), then run `python -m pytest -q week2/day8/test_conv.py` to check convolution and pooling against PyTorch.
