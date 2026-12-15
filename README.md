@@ -44,4 +44,3 @@ python week1/day6/train.py --lr 0.003 --dropout 0.2 --epochs 15 --sched cos
 The script downloads MNIST on the first run and writes checkpoints under `week1/day6/`. Set `WANDB_MODE=disabled` in your shell to run without sending metrics to Weights & Biases.
 
 To update the roadmap, edit the topic list in [`docs/curriculum.py`](docs/curriculum.py) and run `python docs/curriculum.py`. The diagram generator uses only the Python standard library.
-

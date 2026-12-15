@@ -108,4 +108,3 @@ def draw():
 
 if __name__ == "__main__":
     Path(__file__).with_suffix(".svg").write_bytes(draw().encode("utf-8"))
-
