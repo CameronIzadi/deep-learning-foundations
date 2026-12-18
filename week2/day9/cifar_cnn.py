@@ -118,3 +118,14 @@ print(test_acc)
 wandb.summary["best_val"] = best_val
 wandb.summary["test_acc"] = test_acc
 wandb.finish()
+
+# Results (10 epochs, Adam, batch 128, best epoch picked on val, test run once)
+# run               best_val   test_acc
+# BN, lr 0.001      0.7958     0.7798
+# no BN, lr 0.001   0.7780     0.7563
+# BN, lr 0.01       0.7722     0.7588
+# no BN, lr 0.01    0.4660     0.4618
+# test 95% interval: about +/- 0.8 points for the ~0.76-0.78 rows, +/- 1.0 for 0.46
+# what it shows: at lr 0.001 BN adds ~2 points; at lr 0.01 BN loses 2 points while
+#   no BN collapses by ~29, so BN's main effect is tolerating a large learning rate
+# limitations: one seed per row (no run-to-run spread), 10 epochs, no augmentation
